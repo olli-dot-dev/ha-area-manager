@@ -3,6 +3,14 @@
 All notable changes to Area Manager are documented here.
 Alle wesentlichen Änderungen an Area Manager werden hier dokumentiert.
 
+## [2.7.0] - 2026-12-09
+
+**English**
+- Added a **"Select system entities"** button on the entities view's "Without area" tab: selects `sun.sun`, all `zone.*` geofences, and any `persistent_notification.*` entities in one click, using the existing checkbox selection - it never ignores anything by itself, you still review the selection and click the existing bulk **Ignore** button. Always visible (disabled when the current unassigned list has none of these) rather than appearing/disappearing, so it stays discoverable. Deliberately narrow: things like automations or scripts are left out even though many never need an area either, since unlike these three a user might reasonably want one for some of them
+
+**Deutsch**
+- Button **"Systemobjekte auswählen"** im "Ohne Bereich"-Tab der Entitäten-Ansicht hinzugefügt: wählt `sun.sun`, alle `zone.*`-Geofences sowie `persistent_notification.*`-Entitäten mit einem Klick aus, über die bestehende Checkbox-Auswahl - ignoriert dabei nichts von selbst, die Auswahl wird weiterhin über den vorhandenen Bulk-**Ignorieren**-Button bestätigt. Immer sichtbar (deaktiviert, wenn die aktuelle Liste keine solchen Entitäten enthält) statt ein-/auszublenden, damit er auffindbar bleibt. Bewusst eng gefasst: Dinge wie Automationen oder Skripte bleiben außen vor, auch wenn viele davon ebenfalls nie einen Bereich brauchen - anders als bei diesen dreien könnte ein Nutzer bei einigen davon aber durchaus einen wollen
+
 ## [2.6.1] - 2026-09-07
 
 **English**

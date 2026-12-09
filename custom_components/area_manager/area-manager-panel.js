@@ -306,6 +306,20 @@ class AreaManagerPanel extends HTMLElement {
   // per-context logic ever treats it as a real area_id.
   static CREATE_SENTINEL = "__create__";
 
+  // Device-less entity domains that never have a meaningful area, whatever
+  // their name happens to look like: exactly one `sun.sun`, geofence zones
+  // (`zone.*`, e.g. "home"/"work" - a geographic concept, not a structural
+  // HA area), and the deprecated `persistent_notification.*` entities. Kept
+  // deliberately short/conservative - things like automations or scripts
+  // are left out even though many never need an area either, because unlike
+  // these three a user might reasonably want one for some of them (e.g. "the
+  // motion automation for the Kitchen"), so guessing there would be wrong
+  // often enough to erode trust in the suggestion. Only ever pre-selects
+  // rows via "select-system" below - same "never acts on its own" rule the
+  // suggestion badge (feature 2.1) and "+ New area…" follow; the user still
+  // has to review the selection and click the existing bulk "Ignore" button.
+  static SYSTEM_DOMAINS = new Set(["sun", "zone", "persistent_notification"]);
+
   _resolveAreaId(rawValue) {
     return rawValue === AreaManagerPanel.UNASSIGN_SENTINEL ? null : rawValue;
   }
@@ -1644,6 +1658,7 @@ class AreaManagerPanel extends HTMLElement {
         .btn-confirm-no { background: transparent; border: 1px solid var(--divider-color, #ccc); color: var(--primary-text-color); }
         .btn-save-all { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); padding: 9px 20px; }
         .btn-reload { background: transparent; border: 1px solid var(--divider-color, #ccc); color: var(--primary-text-color); padding: 8px 16px; }
+        .btn-select-system { background: transparent; border: 1px solid var(--divider-color, #ccc); color: var(--primary-text-color); padding: 8px 16px; }
         .btn-toggle-entities { background: transparent; border: 1px solid var(--divider-color, #ccc); color: var(--primary-text-color); padding: 8px 16px; }
         .loading { text-align: center; padding: 48px 0; color: var(--secondary-text-color, #888); }
         .cell-name, .cell-integration { cursor: pointer; }
@@ -1918,6 +1933,7 @@ class AreaManagerPanel extends HTMLElement {
 
     // Entity-kind counterparts: same structure, no manufacturer filter, no
     // "Entities" column/toggle (the entity itself is the atomic item).
+    const hasSystemEntities = unassigned.some((e) => AreaManagerPanel.SYSTEM_DOMAINS.has(this._domainOf(e)));
     const unassignedEntityContent = unassigned.length === 0
       ? `<div class="empty">${this._t("allDoneEntities")}</div>`
       : `
@@ -1935,6 +1951,7 @@ class AreaManagerPanel extends HTMLElement {
             ${this._saving ? this._t("saving") : this._t("saveAll", pendingCount)}
           </button>
           <button class="btn-reload" id="reload">${this._t("reload")}</button>
+          <button class="btn-select-system" id="select-system" ${hasSystemEntities ? "" : "disabled"} title="${hasSystemEntities ? this._t("selectSystemEntitiesTitle") : this._t("selectSystemEntitiesNoneTitle")}">${this._t("selectSystemEntities")}</button>
         </div>
         <div class="empty-filter" id="empty-filter">${this._t("noFilterMatch")}</div>
         <div class="table-scroll"><table>
@@ -2173,6 +2190,28 @@ class AreaManagerPanel extends HTMLElement {
           this._confirmDelete = null;
           this._selected.clear();
           this._load();
+        });
+      }
+
+      // "Select system entities" (only rendered on the unassigned/entity
+      // view; always visible there, but disabled via hasSystemEntities
+      // above when the current list has none, rather than hiding the
+      // button - keeps its position stable and makes it discoverable
+      // even when there's nothing to do). Only ever adds to the checkbox
+      // selection, exactly like ticking those rows by hand; the user
+      // still reviews the selection and clicks the existing bulk
+      // "Ignore" button themselves, nothing is ignored automatically.
+      const selectSystem = this.shadowRoot.getElementById("select-system");
+      if (selectSystem) {
+        selectSystem.addEventListener("click", () => {
+          this.shadowRoot.querySelectorAll(".device-row .row-checkbox").forEach((cb) => {
+            const row = cb.closest(".device-row");
+            if (row.style.display === "none") return;
+            if (!AreaManagerPanel.SYSTEM_DOMAINS.has(row.dataset.domain)) return;
+            cb.checked = true;
+            this._selected.add(cb.dataset.device);
+          });
+          this._updateBulkBar();
         });
       }
 
