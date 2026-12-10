@@ -46,23 +46,27 @@ Only devices support **rename** and **delete** in Area Manager — both are devi
 ## Requirements
 
 - Home Assistant 2024.1 or newer
-- [HACS](https://hacs.xyz/) installed
+- For installing via the Marketplace: Home Assistant 2026.11 or newer (built in),
+  or [HACS](https://hacs.xyz/) on older versions; not required for a manual install
 
 ## Installation
 
-### One-click (recommended)
+### Marketplace (Home Assistant 2026.11 and newer)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=olli-dot-dev&repository=ha-area-manager&category=integration)
+Since 2026.11, HACS is built into Home Assistant as the **Marketplace**.
 
-Click the badge above to add this repository to HACS directly — it handles adding the custom repository and finding the integration for you. Then click **Download** and restart Home Assistant.
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=olli-dot-dev&repository=ha-area-manager&category=integration)
 
-### Via HACS (manual)
+Click the badge above, or add the repository by hand:
 
-1. Open HACS in your Home Assistant sidebar
-2. Go to **⋮ → Custom repositories**
-3. Add `https://github.com/olli-dot-dev/ha-area-manager` with category **Integration**
-4. Find **Area Manager** in the HACS integration list and click **Download**
-5. Restart Home Assistant
+1. Go to **Settings → Marketplace**
+2. Choose **Add from link** and paste `https://github.com/olli-dot-dev/ha-area-manager`
+3. Open **Area Manager** and click **Install**
+
+If Home Assistant asks for a restart under **Settings → System → Repairs**, restart once.
+
+On Home Assistant before 2026.11 with HACS: **HACS → ⋮ → Custom repositories**, add the
+link above with category **Integration**, download, restart.
 
 ### Manual
 
