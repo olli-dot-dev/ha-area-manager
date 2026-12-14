@@ -1201,7 +1201,13 @@ class AreaManagerPanel extends HTMLElement {
       const entitiesText = this._entitiesText(d);
 
       return `
-        <tr class="device-row" data-device-id="${d.id}" data-entities="${escapeHtml(entitiesText)}">
+        <tr class="device-row"
+            data-device-id="${d.id}"
+            data-name="${escapeHtml(label)}"
+            data-manufacturer="${escapeHtml(d.manufacturer || "")}"
+            data-domain="${escapeHtml(domain)}"
+            data-sub="${escapeHtml(sub)}"
+            data-entities="${escapeHtml(entitiesText)}">
           <td class="cell-name">
             <div class="device-name">${escapeHtml(label)}</div>
             ${sub ? `<div class="device-sub">${escapeHtml(sub)}</div>` : ""}
@@ -1317,7 +1323,11 @@ class AreaManagerPanel extends HTMLElement {
       const areaLabel = area ? area.name : this._t("noArea");
 
       return `
-        <tr class="device-row" data-device-id="${e.entity_id}">
+        <tr class="device-row"
+            data-device-id="${e.entity_id}"
+            data-name="${escapeHtml(label)}"
+            data-domain="${escapeHtml(domain)}"
+            data-sub="${escapeHtml(e.entity_id)}">
           <td class="cell-name">
             <div class="device-name">${escapeHtml(label)}</div>
             <div class="device-sub">${escapeHtml(e.entity_id)}</div>
@@ -1358,7 +1368,7 @@ class AreaManagerPanel extends HTMLElement {
     // _load() already words in plain English for exactly this state.
     if (!this._i18n) {
       this.shadowRoot.innerHTML = this._error
-        ? `<p style="padding: 16px; color: var(--error-color, #b71c1c);">${this._error}</p>`
+        ? `<p style="padding: 16px; color: var(--error-color, #b71c1c);">${escapeHtml(this._error)}</p>`
         : "";
       return;
     }
@@ -1807,14 +1817,14 @@ class AreaManagerPanel extends HTMLElement {
       : `
         <div class="filter-bar">
           <input type="search" id="filter-text" class="filter-input"
-            placeholder="${this._t("searchPlaceholder")}" value="${this._filterText}">
+            placeholder="${this._t("searchPlaceholder")}" value="${escapeHtml(this._filterText)}">
           <select id="filter-manufacturer" class="filter-select">
             <option value="">${this._t("allManufacturers")}</option>
-            ${manufacturers.map((m) => `<option value="${m}" ${this._filterManufacturer === m ? "selected" : ""}>${m}</option>`).join("")}
+            ${manufacturers.map((m) => `<option value="${escapeHtml(m)}" ${this._filterManufacturer === m ? "selected" : ""}>${escapeHtml(m)}</option>`).join("")}
           </select>
           <select id="filter-domain" class="filter-select">
             <option value="">${this._t("allIntegrations")}</option>
-            ${domains.map((d) => `<option value="${d}" ${this._filterDomain === d ? "selected" : ""}>${d}</option>`).join("")}
+            ${domains.map((d) => `<option value="${escapeHtml(d)}" ${this._filterDomain === d ? "selected" : ""}>${escapeHtml(d)}</option>`).join("")}
           </select>
           <button class="btn-clear-filter" id="clear-filter" style="${hasFilter ? "" : "display:none"}">${this._t("clearFilter")}</button>
         </div>
@@ -1854,14 +1864,14 @@ class AreaManagerPanel extends HTMLElement {
       : `
         <div class="filter-bar">
           <input type="search" id="filter-text" class="filter-input"
-            placeholder="${this._t("searchPlaceholder")}" value="${this._filterText}">
+            placeholder="${this._t("searchPlaceholder")}" value="${escapeHtml(this._filterText)}">
           <select id="filter-manufacturer" class="filter-select">
             <option value="">${this._t("allManufacturers")}</option>
-            ${ignoredManufacturers.map((m) => `<option value="${m}" ${this._filterManufacturer === m ? "selected" : ""}>${m}</option>`).join("")}
+            ${ignoredManufacturers.map((m) => `<option value="${escapeHtml(m)}" ${this._filterManufacturer === m ? "selected" : ""}>${escapeHtml(m)}</option>`).join("")}
           </select>
           <select id="filter-domain" class="filter-select">
             <option value="">${this._t("allIntegrations")}</option>
-            ${ignoredDomains.map((d) => `<option value="${d}" ${this._filterDomain === d ? "selected" : ""}>${d}</option>`).join("")}
+            ${ignoredDomains.map((d) => `<option value="${escapeHtml(d)}" ${this._filterDomain === d ? "selected" : ""}>${escapeHtml(d)}</option>`).join("")}
           </select>
           <button class="btn-clear-filter" id="clear-filter" style="${hasFilter ? "" : "display:none"}">${this._t("clearFilter")}</button>
         </div>
@@ -1889,14 +1899,14 @@ class AreaManagerPanel extends HTMLElement {
       : `
         <div class="filter-bar">
           <input type="search" id="filter-text" class="filter-input"
-            placeholder="${this._t("searchPlaceholder")}" value="${this._filterText}">
+            placeholder="${this._t("searchPlaceholder")}" value="${escapeHtml(this._filterText)}">
           <select id="filter-manufacturer" class="filter-select">
             <option value="">${this._t("allManufacturers")}</option>
-            ${assignedManufacturers.map((m) => `<option value="${m}" ${this._filterManufacturer === m ? "selected" : ""}>${m}</option>`).join("")}
+            ${assignedManufacturers.map((m) => `<option value="${escapeHtml(m)}" ${this._filterManufacturer === m ? "selected" : ""}>${escapeHtml(m)}</option>`).join("")}
           </select>
           <select id="filter-domain" class="filter-select">
             <option value="">${this._t("allIntegrations")}</option>
-            ${assignedDomains.map((d) => `<option value="${d}" ${this._filterDomain === d ? "selected" : ""}>${d}</option>`).join("")}
+            ${assignedDomains.map((d) => `<option value="${escapeHtml(d)}" ${this._filterDomain === d ? "selected" : ""}>${escapeHtml(d)}</option>`).join("")}
           </select>
           <button class="btn-clear-filter" id="clear-filter" style="${hasFilter ? "" : "display:none"}">${this._t("clearFilter")}</button>
         </div>
@@ -1939,10 +1949,10 @@ class AreaManagerPanel extends HTMLElement {
       : `
         <div class="filter-bar">
           <input type="search" id="filter-text" class="filter-input"
-            placeholder="${this._t("searchPlaceholderEntities")}" value="${this._filterText}">
+            placeholder="${this._t("searchPlaceholderEntities")}" value="${escapeHtml(this._filterText)}">
           <select id="filter-domain" class="filter-select">
             <option value="">${this._t("allIntegrations")}</option>
-            ${domains.map((d) => `<option value="${d}" ${this._filterDomain === d ? "selected" : ""}>${d}</option>`).join("")}
+            ${domains.map((d) => `<option value="${escapeHtml(d)}" ${this._filterDomain === d ? "selected" : ""}>${escapeHtml(d)}</option>`).join("")}
           </select>
           <button class="btn-clear-filter" id="clear-filter" style="${hasFilter ? "" : "display:none"}">${this._t("clearFilter")}</button>
         </div>
@@ -1978,10 +1988,10 @@ class AreaManagerPanel extends HTMLElement {
       : `
         <div class="filter-bar">
           <input type="search" id="filter-text" class="filter-input"
-            placeholder="${this._t("searchPlaceholderEntities")}" value="${this._filterText}">
+            placeholder="${this._t("searchPlaceholderEntities")}" value="${escapeHtml(this._filterText)}">
           <select id="filter-domain" class="filter-select">
             <option value="">${this._t("allIntegrations")}</option>
-            ${ignoredDomains.map((d) => `<option value="${d}" ${this._filterDomain === d ? "selected" : ""}>${d}</option>`).join("")}
+            ${ignoredDomains.map((d) => `<option value="${escapeHtml(d)}" ${this._filterDomain === d ? "selected" : ""}>${escapeHtml(d)}</option>`).join("")}
           </select>
           <button class="btn-clear-filter" id="clear-filter" style="${hasFilter ? "" : "display:none"}">${this._t("clearFilter")}</button>
         </div>
@@ -2007,10 +2017,10 @@ class AreaManagerPanel extends HTMLElement {
       : `
         <div class="filter-bar">
           <input type="search" id="filter-text" class="filter-input"
-            placeholder="${this._t("searchPlaceholderEntities")}" value="${this._filterText}">
+            placeholder="${this._t("searchPlaceholderEntities")}" value="${escapeHtml(this._filterText)}">
           <select id="filter-domain" class="filter-select">
             <option value="">${this._t("allIntegrations")}</option>
-            ${assignedDomains.map((d) => `<option value="${d}" ${this._filterDomain === d ? "selected" : ""}>${d}</option>`).join("")}
+            ${assignedDomains.map((d) => `<option value="${escapeHtml(d)}" ${this._filterDomain === d ? "selected" : ""}>${escapeHtml(d)}</option>`).join("")}
           </select>
           <button class="btn-clear-filter" id="clear-filter" style="${hasFilter ? "" : "display:none"}">${this._t("clearFilter")}</button>
         </div>
@@ -2048,7 +2058,7 @@ class AreaManagerPanel extends HTMLElement {
       </div>
       <p class="subtitle">${this._t("subtitle")}</p>
 
-      ${this._error ? `<div class="error">${this._error}</div>` : ""}
+      ${this._error ? `<div class="error">${escapeHtml(this._error)}</div>` : ""}
 
       ${!this._loaded && !this._error
         ? `<div class="loading">${this._t("loading")}</div>`

@@ -3,6 +3,16 @@
 All notable changes to Area Manager are documented here.
 Alle wesentlichen Änderungen an Area Manager werden hier dokumentiert.
 
+## [2.7.1] - 2026-12-14
+
+**English**
+- Fixed remaining unescaped values in the panel's filter bar: manufacturer and integration names in the filter dropdowns, the search field's own text, and load/save error messages were still inserted into the page as raw HTML. Manufacturer names come from whatever a device reports during discovery, so a crafted one could run script in an admin's browser when the panel was opened; a typed double quote in the search field also broke the field on the next render. All of these now go through the same HTML escaping as the rest of the panel (reported in the HACS default-repository review)
+- Fixed the filter bar on the **Ignored** tab (devices and entities): ignored rows lacked the name/manufacturer/integration data the filter matches against, so choosing any manufacturer or integration, or searching for an ignored item by its own name, emptied the list. Ignored rows now carry the same data as the other tabs, so the filter works the same everywhere
+
+**Deutsch**
+- Verbliebene ungefilterte Werte in der Filterleiste des Panels behoben: Hersteller- und Integrationsnamen in den Filter-Dropdowns, der Text des Suchfelds selbst sowie Lade-/Speicher-Fehlermeldungen wurden noch als rohes HTML eingefügt. Herstellernamen stammen aus dem, was ein Gerät bei der Discovery meldet, daher konnte ein präparierter Name beim Öffnen des Panels Code im Browser eines Admins ausführen; ein eingetipptes Anführungszeichen im Suchfeld zerschoss außerdem das Feld beim nächsten Rendern. Alle diese Werte laufen jetzt durch dasselbe HTML-Escaping wie der Rest des Panels (gemeldet im Review für das HACS-Default-Repository)
+- Filterleiste im Tab **Ignoriert** (Geräte und Entitäten) repariert: Ignorierten Zeilen fehlten die Name-/Hersteller-/Integrationsdaten, gegen die der Filter prüft, sodass jede Hersteller- oder Integrationsauswahl sowie die Suche nach einem ignorierten Eintrag über seinen eigenen Namen die Liste leerte. Ignorierte Zeilen tragen jetzt dieselben Daten wie die anderen Tabs, der Filter funktioniert damit überall gleich
+
 ## [2.7.0] - 2026-12-09
 
 **English**
